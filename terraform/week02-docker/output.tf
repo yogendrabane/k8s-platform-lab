@@ -1,7 +1,13 @@
 output "container_name" {
-  value = docker_container.web.name
+  value = {
+    for key, container in docker_container.web :
+    key => container.name
+  }
 }
 
 output "url" {
-  value = "http://localhost:${var.external_port}"
+  value = {
+    for key, port in var.external_port :
+    key => "http://localhost:${port}"
+  }
 }
